@@ -66,7 +66,7 @@ CodeGuard requires a backend server to process AI analysis.
 ### Quick Start
 ```bash
 # Navigate to backend directory
-cd code
+cd backend
 
 # Activate virtual environment
 .venv\Scripts\Activate.ps1  # Windows
@@ -76,7 +76,7 @@ source .venv/bin/activate     # Mac/Linux
 pip install -r requirements.txt
 
 # Run the backend server
-python main.py
+python app.py
 ```
 
 The backend should start on `http://127.0.0.1:8000`
@@ -110,16 +110,8 @@ The backend should start on `http://127.0.0.1:8000`
 CodeGuard can analyze code in multiple languages:
 - Python (`.py`)
 - JavaScript (`.js`)
-- TypeScript (`.ts`, `.tsx`)
 - Java (`.java`)
-- C/C++ (`.c`, `.cpp`, `.h`, `.hpp`)
-- Go (`.go`)
-- Rust (`.rs`)
-- PHP (`.php`)
-- Ruby (`.rb`)
 - SQL (`.sql`)
-- Kotlin (`.kt`)
-- Swift (`.swift`)
 
 ## 🔐 Security Vulnerabilities Detected
 
@@ -147,7 +139,7 @@ CodeGuard assigns risk scores to help prioritize fixes:
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/codeguard-vscode-extension.git
+git clone https://github.com/SidShirke30/codeguard-vscode-extension.git
 cd codeguard-vscode-extension/extension
 
 # Install dependencies
