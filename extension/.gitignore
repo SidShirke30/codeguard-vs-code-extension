@@ -1,0 +1,26 @@
+# Compiled output
+node_modules/
+out/
+dist/
+
+# Extension packages
+*.vsix
+
+# VS Code test files
+.vscode-test/
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env

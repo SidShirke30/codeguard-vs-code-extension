@@ -1,0 +1,103 @@
+{
+  "name": "codeguard",
+  "displayName": "CodeGuard AI",
+  "description": "AI-powered code analyzer that automatically fixes errors and vulnerabilities - Now with multi-file scanning!",
+  "version": "2.0.0",
+  "publisher": "codeguard-team",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeguard.analyzeFile",
+        "title": "CodeGuard: Analyze Current File"
+      },
+      {
+        "command": "codeguard.analyzeAndFix",
+        "title": "CodeGuard: Analyze & Auto-Fix Current File"
+      },
+      {
+        "command": "codeguard.scanWorkspace",
+        "title": "CodeGuard: Scan All Files in Workspace",
+        "icon": "$(folder)"
+      },
+      {
+        "command": "codeguard.openChat",
+        "title": "CodeGuard: Open Chat Panel"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeguard-sidebar",
+          "title": "CodeGuard AI",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "codeguard-sidebar": [
+        {
+          "icon": "$(shield)",
+          "type": "webview",
+          "id": "codeguard-chat",
+          "name": "Chat"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codeguard.analyzeAndFix",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeguard.scanWorkspace",
+        "key": "ctrl+shift+alt+g",
+        "mac": "cmd+shift+alt+g"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "codeguard.scanWorkspace",
+          "group": "codeguard@1",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codeguard.analyzeAndFix",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.59.1",
+    "@typescript-eslint/parser": "^5.59.1",
+    "eslint": "^8.39.0",
+    "typescript": "^5.0.4"
+  }
+}

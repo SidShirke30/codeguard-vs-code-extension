@@ -1,0 +1,18 @@
+rules:
+  - id: sql-injection-python
+    message: "⚠️ Possible SQL injection: avoid string concatenation in SQL queries."
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: cur.execute("..." + ...)
+      - pattern: cur.execute(f"...{...}...")
+      - pattern: cur.execute("..." % ...)
+      - pattern: cur.execute("...".format(...))
+
+  - id: sql-injection-sql
+    message: "⚠️ Possible unsafe SQL pattern: dynamic query concatenation detected."
+    severity: WARNING
+    languages: [sql]
+    patterns:
+      - pattern: SELECT ... + ...
+      - pattern: "SELECT ... %s ..."
